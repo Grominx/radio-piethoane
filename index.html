@@ -826,7 +826,7 @@
       </div>
     </section>
 
-    <!-- Verzoekjes kaart (zonder telefoonnummer in de code) -->
+    <!-- Verzoekjes kaart -->
     <section class="card" aria-label="Plaatje aanvragen">
       <div class="card-title">🎵 Ploatje aanvroagen</div>
       <div class="form-group">
@@ -848,7 +848,7 @@
       <button id="wa-btn" class="wa-btn" type="button">
         <span>Stuur verzoekje via WhatsApp</span>
       </button>
-      <p class="helper-note">Opent WhatsApp met je bericht kant-en-klaar — kies zelf de studio of groepsapp.</p>
+      <p class="helper-note">Opent direct de WhatsApp-chat met de studio van Radio Piethoane.</p>
     </section>
 
     <!-- Kroeg & Studio sfeerkaart -->
@@ -1503,7 +1503,7 @@
     setInterval(updateClock, 1000);
 
     // =========================================================================
-    // WHATSAPP VERZOEKJE (ZONDER TELEFOONNUMMER)
+    // WHATSAPP VERZOEKJE
     // =========================================================================
     document.getElementById('wa-btn').addEventListener('click', () => {
       const song = document.getElementById('req-song').value.trim();
@@ -1515,7 +1515,7 @@
         msg += `\n👋 Groeten van: ${name}`;
       }
 
-      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const url = `https://wa.me/31653600388?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
