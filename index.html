@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14110f">
+
+  <title>Radio Piethoane — Live vanuit De Natte Klets, Sellingen</title>
+  <meta name="description" content="Van 12:00 tot 19:00 uur kneiters van piratenhits vanuit Westerwolde. Luister live mee vanuit De Natte Klets in Sellingen!">
+
+  <!-- WhatsApp / Open Graph preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radio Piethoane — Live vanuit De Natte Klets">
+  <meta property="og:description" content="Van 12:00 tot 19:00 uur kneiters van piratenhits vanuit Sellingen, Westerwolde. Luister direct mee!">
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1512'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ef4444'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg-dark: #13100e;
+      --bg-card: #1d1714;
+      --bg-input: #14100e;
+      --border: #332720;
+      --border-glow: rgba(245, 158, 11, 0.35);
+      --text-main: #f6efe6;
+      --text-muted: #b5a392;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --red-onair: #ef4444;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(239, 68, 68, 0.08), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 18px 14px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header & Ether-schaal */
+    .hero {
+      text-align: center;
+      padding: 18px 16px 14px;
+      background: linear-gradient(180deg, #241b16 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .station-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18), rgba(20, 16, 14, 0.9));
+      border: 2px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.22);
+    }
+
+    .station-emblem svg {
+      width: 34px;
+      height: 34px;
+      color: var(--amber-light);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .status-pill.on-air {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .status-pill.on-air .status-dot {
+      background: var(--red-onair);
+      box-shadow: 0 0 10px var(--red-onair);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 0.94rem;
+      color: var(--amber-light);
+      font-weight: 600;
+    }
+
+    .location-tag {
+      margin-top: 2px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Vintage piraten-schaal */
+    .dial-wrap {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .dial-scale {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: #8c7a6b;
+      padding: 6px 8px;
+      background: #120e0c;
+      border-radius: 8px;
+      border: 1px solid #29201a;
+    }
+
+    .dial-scale .dial-active {
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    .dial-needle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--red-onair);
+      box-shadow: 0 0 8px var(--red-onair);
+      transform: translateX(-50%);
+      opacity: 0.85;
+    }
+
+    /* Kaarten */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-light);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Speler */
+    .player-card {
+      border-color: var(--border-glow);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .countdown-box {
+      text-align: center;
+      background: #15110e;
+      border: 1px solid #2c221c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .countdown-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+
+    .play-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #16100a;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .play-btn.is-playing {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+    }
+
+    .play-btn svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Equalizer balkjes */
+    .eq {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .play-btn.is-playing .eq {
+      display: inline-flex;
+    }
+
+    .eq span {
+      width: 3px;
+      background: #fff;
+      border-radius: 2px;
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+
+    .eq span:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .eq span:nth-child(2) { height: 16px; animation-delay: 0.2s; }
+    .eq span:nth-child(3) { height: 11px; animation-delay: 0.4s; }
+    .eq span:nth-child(4) { height: 15px; animation-delay: 0.1s; }
+
+    @keyframes eqBounce {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+
+    .player-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .player-status.error {
+      color: #fca5a5;
+    }
+
+    .volume-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #2b211b;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .pls-fallback {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pls-fallback a {
+      color: var(--amber-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Verzoekjes formulier */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-field:focus {
+      border-color: var(--amber);
+    }
+
+    .input-field::placeholder {
+      color: #7d6d5f;
+    }
+
+    .wa-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: var(--whatsapp);
+      color: #082311;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .wa-btn:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .helper-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Kroeg & Studio sfeer */
+    .pub-text {
+      font-size: 0.92rem;
+      color: #e6dacd;
+      margin-bottom: 14px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .perk {
+      background: #15110e;
+      border: 1px solid #2b211b;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Deelknop & Footer */
+    .share-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .share-btn:hover {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #7c6b5d;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Hero / Zendernaam -->
+    <header class="hero">
+      <div class="station-emblem" aria-hidden="true">
+        <!-- Minimalistisch zendmast / piratengolven icoon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+          <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+          <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+        </svg>
+      </div>
+
+      <div id="status-pill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-badge-text">Binnenkort On Air</span>
+      </div>
+
+      <h1>Radio Piethoane</h1>
+      <p class="subtitle">Live vanuit De Natte Klets</p>
+      <p class="location-tag">Sellingen · Westerwolde, Groningen · 12:00 – 19:00 uur</p>
+
+      <div class="dial-wrap" aria-hidden="true">
+        <div class="dial-scale">
+          <span>94.5</span>
+          <span>96.5</span>
+          <span class="dial-active">ETHER · 2026</span>
+          <span>101.5</span>
+          <span>104.5</span>
+          <div class="dial-needle"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Speler kaart -->
+    <section class="card player-card" aria-label="Livestream speler">
+      <div class="countdown-box">
+        <div id="countdown-label" class="countdown-label">Uitzending start over</div>
+        <div id="countdown-value" class="countdown-value">--:--:--</div>
+      </div>
+
+      <button id="play-btn" class="play-btn" type="button">
+        <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="stop-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+          <rect x="6" y="6" width="12" height="12" rx="2"/>
+        </svg>
+        <span id="play-btn-text">Luister Live</span>
+        <span class="eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <p id="player-status" class="player-status">Tik op Luister Live om in te schakelen</p>
+
+      <div class="volume-row">
+        <span>Volume</span>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+      </div>
+
+      <p class="pls-fallback">
+        Liever via VLC of externe speler?
+        <a href="https://caster08.streampakket.com/stream/hmvevdvi/radiopiethoane.pls">Open .pls-bestand</a>
+      </p>
+
+      <audio id="radio-audio" preload="none" playsinline></audio>
+    </section>
+
+    <!-- Verzoekjes kaart (zonder telefoonnummer in de code) -->
+    <section class="card" aria-label="Verzoekje aanvragen">
+      <div class="card-title">🎵 Plaatje aanvragen</div>
+      <div class="form-group">
+        <input
+          id="req-song"
+          class="input-field"
+          type="text"
+          placeholder="Artiest & nummer (bijv. Normaal - Oerend Hard)"
+          maxlength="120"
+        >
+        <input
+          id="req-name"
+          class="input-field"
+          type="text"
+          placeholder="Jouw naam of groetje (optioneel)"
+          maxlength="80"
+        >
+      </div>
+      <button id="wa-btn" class="wa-btn" type="button">
+        <span>Verstuur verzoekje via WhatsApp</span>
+      </button>
+      <p class="helper-note">Opent WhatsApp met je bericht al ingevuld — kies zelf de DJ of de groepsapp.</p>
+    </section>
+
+    <!-- Kroeg / Studio sfeerkaart -->
+    <section class="card" aria-label="Studio De Natte Klets">
+      <div class="card-title">🍻 De Studio — De Natte Klets</div>
+      <p class="pub-text">
+        Elk uur draaien verschillende DJ's de mooiste piratenhits rechtstreeks vanuit Sellingen.
+        Liever gezellig langskomen in de studio? Je bent van harte welkom!
+      </p>
+      <div class="perks-grid">
+        <div class="perk"><span>🧇</span> Warme kniepertjes</div>
+        <div class="perk"><span>☕</span> Warme chocomelk</div>
+        <div class="perk"><span>🍷</span> Glühwein</div>
+        <div class="perk"><span>🍺</span> Koude biertjes</div>
+      </div>
+    </section>
+
+    <!-- Deelknop -->
+    <button id="share-btn" class="share-btn" type="button">
+      <span id="share-text">🔗 Deel deze luisterpagina met andere liefhebbers</span>
+    </button>
+
+    <footer>
+      Radio Piethoane · Sellingen, Westerwolde · Op naar 2027! 🥂
+    </footer>
+  </main>
+
+  <script>
+    const STREAM_URL = 'https://caster08.streampakket.com/proxy/hmvevdvi/radiopiethoane';
+
+    // Uitzendtijden (Nederlandse tijd, CET +01:00)
+    const START_TIME = new Date('2026-12-30T12:00:00+01:00').getTime();
+    const END_TIME   = new Date('2026-12-30T19:00:00+01:00').getTime();
+    const NEW_YEAR   = new Date('2027-01-01T00:00:00+01:00').getTime();
+
+    const audio        = document.getElementById('radio-audio');
+    const playBtn      = document.getElementById('play-btn');
+    const playBtnText  = document.getElementById('play-btn-text');
+    const playIcon     = document.getElementById('play-icon');
+    const stopIcon     = document.getElementById('stop-icon');
+    const playerStatus = document.getElementById('player-status');
+    const volumeSlider = document.getElementById('volume-slider');
+
+    const statusPill      = document.getElementById('status-pill');
+    const statusBadgeText = document.getElementById('status-badge-text');
+    const countdownLabel  = document.getElementById('countdown-label');
+    const countdownValue  = document.getElementById('countdown-value');
+
+    let isPlaying = false;
+    let isIntentionalStop = false;
+    let artworkUrl = null;
+
+    // Genereer lockscreen-artwork lokaal (geen externe plaatjes nodig)
+    function getMediaArtwork() {
+      if (artworkUrl) return artworkUrl;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#18120f';
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(256, 256, 210, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('● ON AIR', 256, 170);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 54px sans-serif';
+        ctx.fillText('RADIO', 256, 250);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('PIETHOANE', 256, 315);
+
+        ctx.fillStyle = '#b5a392';
+        ctx.font = '600 26px sans-serif';
+        ctx.fillText('DE NATTE KLETS · SELLINGEN', 256, 375);
+
+        artworkUrl = c.toDataURL('image/png');
+        return artworkUrl;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateMediaSession(state) {
+      if (!('mediaSession' in navigator)) return;
+      const art = getMediaArtwork();
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Live vanuit De Natte Klets',
+        artist: 'Radio Piethoane — Sellingen',
+        album: 'Oudejaarsuitzending Westerwolde',
+        artwork: art ? [{ src: art, sizes: '512x512', type: 'image/png' }] : []
+      });
+      navigator.mediaSession.playbackState = state;
+      navigator.mediaSession.setActionHandler('play', startStream);
+      navigator.mediaSession.setActionHandler('pause', stopStream);
+      navigator.mediaSession.setActionHandler('stop', stopStream);
+    }
+
+    function setUIState(state, message) {
+      playerStatus.classList.remove('error');
+
+      if (state === 'loading') {
+        playBtn.classList.remove('is-playing');
+        playIcon.style.display = 'none';
+        stopIcon.style.display = 'block';
+        playBtnText.textContent = 'Verbinden...';
+        playerStatus.textContent = message || 'Verbinding maken met De Natte Klets...';
+      } else if (state === 'playing') {
+        isPlaying = true;
+        playBtn.classList.add('is-playing');
+        playIcon.style.display = 'none';
+        stopIcon.style.display = 'block';
+        playBtnText.textContent = 'Stop stream';
+        playerStatus.textContent = message || 'Je luistert live mee vanuit Sellingen';
+      } else if (state === 'error') {
+        isPlaying = false;
+        playBtn.classList.remove('is-playing');
+        playIcon.style.display = 'block';
+        stopIcon.style.display = 'none';
+        playBtnText.textContent = 'Opnieuw proberen';
+        playerStatus.textContent = message || 'Stream is nog niet online of hapert. Probeer rond 12:00 opnieuw.';
+        playerStatus.classList.add('error');
+      } else {
+        isPlaying = false;
+        playBtn.classList.remove('is-playing');
+        playIcon.style.display = 'block';
+        stopIcon.style.display = 'none';
+        playBtnText.textContent = 'Luister Live';
+        playerStatus.textContent = message || 'Tik op Luister Live om in te schakelen';
+      }
+    }
+
+    function startStream() {
+      isIntentionalStop = false;
+      setUIState('loading');
+      audio.src = STREAM_URL;
+      audio.volume = parseFloat(volumeSlider.value);
+      audio.load();
+      audio.play().catch(() => {
+        if (!isIntentionalStop) {
+          setUIState('error');
+        }
+      });
+    }
+
+    function stopStream() {
+      isIntentionalStop = true;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setUIState('idle', 'Stream gepauzeerd');
+      updateMediaSession('paused');
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying || playBtnText.textContent === 'Verbinden...') {
+        stopStream();
+      } else {
+        startStream();
+      }
+    });
+
+    audio.addEventListener('playing', () => {
+      setUIState('playing');
+      updateMediaSession('playing');
+    });
+
+    audio.addEventListener('waiting', () => {
+      if (!isIntentionalStop) {
+        playerStatus.textContent = 'Even bufferen...';
+      }
+    });
+
+    audio.addEventListener('error', () => {
+      if (!isIntentionalStop && audio.hasAttribute('src')) {
+        setUIState('error');
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      audio.volume = parseFloat(e.target.value);
+    });
+
+    // Dynamische klok & statusbalk
+    function formatDiff(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return d > 0
+        ? `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`
+        : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function updateClock() {
+      const now = Date.now();
+
+      if (now < START_TIME) {
+        statusPill.classList.remove('on-air');
+        statusBadgeText.textContent = 'Binnenkort On Air';
+        countdownLabel.textContent = 'De ether gaat open over';
+        countdownValue.textContent = formatDiff(START_TIME - now);
+      } else if (now >= START_TIME && now < END_TIME) {
+        statusPill.classList.add('on-air');
+        statusBadgeText.textContent = 'ON AIR · LIVE';
+        countdownLabel.textContent = 'Uitzending loopt nog';
+        countdownValue.textContent = formatDiff(END_TIME - now);
+      } else if (now < NEW_YEAR) {
+        statusPill.classList.remove('on-air');
+        statusBadgeText.textContent = 'Afterparty · Op naar 2027';
+        countdownLabel.textContent = 'Aftellen naar het nieuwe jaar';
+        countdownValue.textContent = formatDiff(NEW_YEAR - now);
+      } else {
+        statusPill.classList.remove('on-air');
+        statusBadgeText.textContent = 'Gelukkig Nieuwjaar!';
+        countdownLabel.textContent = 'Proost vanuit De Natte Klets';
+        countdownValue.textContent = '2027 🥂';
+      }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // WhatsApp verzoekje zonder telefoonnummer
+    document.getElementById('wa-btn').addEventListener('click', () => {
+      const song = document.getElementById('req-song').value.trim();
+      const name = document.getElementById('req-name').value.trim();
+
+      let msg = '📻 Verzoekje voor Radio Piethoane!';
+      if (song) {
+        msg += `\n🎵 Nummer: ${song}`;
+      } else {
+        msg += '\n🎵 Nummer: ';
+      }
+      if (name) {
+        msg += `\n👋 Groeten van: ${name}`;
+      }
+
+      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Deelknop (altijd schone URL)
+    const shareBtn = document.getElementById('share-btn');
+    const shareText = document.getElementById('share-text');
+    shareBtn.addEventListener('click', async () => {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const shareData = {
+        title: 'Radio Piethoane — Live vanuit De Natte Klets',
+        text: 'Luister live mee naar Radio Piethoane vanuit De Natte Klets in Sellingen (12:00 – 19:00 uur)! 📻🍻',
+        url: cleanUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {
+          // Gebruiker annuleerde delen
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(cleanUrl);
+        shareText.textContent = '✅ Link gekopieerd! Plak hem in WhatsApp';
+        setTimeout(() => {
+          shareText.textContent = '🔗 Deel deze luisterpagina met andere liefhebbers';
+        }, 2500);
+      } catch {
+        shareText.textContent = cleanUrl;
+      }
+    });
+  </script>
+</body>
+</html>
