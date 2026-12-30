@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0e0b09">
 
   <title>Radio Piethoane — Volle bak uut De Natte Klets, Sellingen</title>
   <meta name="description" content="Moi! Van 12:00 tot 19:00 uur kneiters van piratenhits vanuit De Natte Klets in Sellingen, Westerwolde. Luister live mee!">
@@ -100,18 +100,21 @@
       display: block;
     }
 
-    /* Hero met naadloos geïntegreerd logo op #000 */
+    /* Hero met transparant geblend logo zonder zwart vierkant */
     .hero {
       text-align: center;
-      padding: 16px 16px 14px;
-      background: linear-gradient(180deg, #000000 0%, #000000 58%, var(--bg-card) 100%);
+      padding: 18px 16px 14px;
+      background: radial-gradient(circle at 50% 42%, #0d0a08 0%, var(--bg-card) 80%);
       border: 1px solid var(--border);
       border-radius: 20px;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
     }
 
     .status-pill {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -124,7 +127,7 @@
       background: rgba(245, 158, 11, 0.12);
       color: var(--amber-light);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .status-pill.on-air {
@@ -152,17 +155,22 @@
     }
 
     .logo-wrap {
-      margin: 2px auto 4px;
+      margin: 0 auto;
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
     .station-logo {
-      width: min(265px, 78%);
+      width: min(275px, 82%);
       height: auto;
       display: block;
-      margin: -10px auto -14px;
+      margin: -14px auto -18px;
+      mix-blend-mode: screen;
+      filter: contrast(1.05);
+      pointer-events: none;
       user-select: none;
     }
 
@@ -180,6 +188,8 @@
 
     .fallback-title {
       display: none;
+      position: relative;
+      z-index: 2;
       font-size: 1.9rem;
       font-weight: 900;
       color: #fff;
@@ -187,6 +197,8 @@
     }
 
     .subtitle {
+      position: relative;
+      z-index: 2;
       margin-top: 2px;
       font-size: 0.96rem;
       color: var(--amber-light);
@@ -194,6 +206,8 @@
     }
 
     .location-tag {
+      position: relative;
+      z-index: 2;
       margin-top: 3px;
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -201,6 +215,8 @@
 
     /* Piraten ether-schaal */
     .dial-wrap {
+      position: relative;
+      z-index: 2;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px dashed var(--border);
@@ -709,7 +725,7 @@
     <header class="hero">
       <div id="status-pill" class="status-pill">
         <span class="status-dot"></span>
-        <span id="status-badge-text">Zender wärmt op</span>
+        <span id="status-badge-text">Zender warmt op</span>
       </div>
 
       <h1 class="sr-only">Radio Piethoane</h1>
@@ -1462,7 +1478,7 @@
 
       if (now < START_TIME) {
         statusPill.classList.remove('on-air');
-        statusBadgeText.textContent = 'Zender wärmt op';
+        statusBadgeText.textContent = 'Zender warmt op';
         countdownLabel.textContent = 'De ether geet open over';
         countdownValue.textContent = formatDiff(START_TIME - now);
       } else if (now >= START_TIME && now < END_TIME) {
